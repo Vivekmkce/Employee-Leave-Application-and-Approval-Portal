@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply Leave</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+    url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1600&q=80');
+
+    background-size:cover;
+    background-position:center;
+}
+
+/* Main Container */
+
+.container{
+    width:650px;
+    padding:40px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    color:white;
+}
+
+/* Heading */
+
+.container h1{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:38px;
+    font-weight:700;
+}
+
+/* Form Groups */
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:500;
+    font-size:15px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.9);
+    font-size:15px;
+    color:#333;
+}
+
+textarea{
+    resize:none;
+    height:120px;
+}
+
+/* Two Column Date Layout */
+
+.date-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+/* Submit Button */
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    font-size:18px;
+    font-weight:600;
+    color:white;
+    cursor:pointer;
+
+    background:linear-gradient(
+    135deg,
+    #2563eb,
+    #7c3aed,
+    #ec4899
+    );
+
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Back Button */
+
+.back-btn{
+    display:block;
+    margin-top:20px;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+}
+
+.back-btn:hover{
+    text-decoration:underline;
+}
+
+/* Responsive */
+
+@media(max-width:700px){
+
+.container{
+    width:100%;
+}
+
+.date-row{
+    grid-template-columns:1fr;
+}
+
+.container h1{
+    font-size:30px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1> Apply Leave</h1>
+
+    <form action="{% url 'applyleaveprocess' %}" method="post">
+
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Employee Name</label>
+            <input type="text" name="text1"
+            placeholder="Enter Employee Name">
+        </div>
+
+        <div class="form-group">
+            <label>Employee ID</label>
+            <input type="text" name="text2"
+            placeholder="Enter Employee ID">
+        </div>
+
+        <div class="form-group">
+            <label>Leave Type</label>
+            <select name="text3">
+                <option>Casual Leave</option>
+                <option>Sick Leave</option>
+                <option>Emergency Leave</option>
+                <option>Vacation Leave</option>
+            </select>
+        </div>
+
+        <div class="date-row">
+
+            <div class="form-group">
+                <label>From Date</label>
+                <input type="date" name="text4">
+            </div>
+
+            <div class="form-group">
+                <label>To Date</label>
+                <input type="date" name="text5">
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label>Reason for Leave</label>
+            <textarea name="text6"
+            placeholder="Enter your reason for leave"></textarea>
+        </div>
+
+        <button type="submit">
+            Submit Leave Request
+        </button>
+
+    </form>
+
+    <a href="{% url 'dashboard' %}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

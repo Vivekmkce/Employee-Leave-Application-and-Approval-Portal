@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Leave Management Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    padding:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(
+    rgba(79,70,229,.75),
+    rgba(236,72,153,.65)
+    ),
+    url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+.dashboard{
+    width:1300px;
+    min-height:750px;
+
+    display:flex;
+
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(15px);
+
+    border-radius:30px;
+    overflow:hidden;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.35);
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:290px;
+    padding:30px;
+
+    background:linear-gradient(
+    180deg,
+    #4f46e5,
+    #7c3aed,
+    #ec4899
+    );
+
+    color:white;
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.logo .icon{
+    font-size:65px;
+}
+
+.logo h2{
+    margin-top:10px;
+}
+
+.profile{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.profile img{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    border:4px solid white;
+}
+
+.profile h3{
+    margin-top:15px;
+}
+
+.profile p{
+    opacity:.8;
+}
+
+.menu a{
+    display:block;
+    text-decoration:none;
+    color:white;
+
+    margin-bottom:15px;
+    padding:15px;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,.15);
+
+    transition:.3s;
+}
+
+.menu a:hover{
+    transform:translateX(8px);
+    background:rgba(255,255,255,.3);
+}
+
+/* Content */
+
+.content{
+    flex:1;
+    padding:35px;
+}
+
+/* Top Banner */
+
+.banner{
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+
+    color:white;
+
+    padding:25px;
+    border-radius:20px;
+
+    margin-bottom:25px;
+}
+
+.banner h2{
+    margin-bottom:8px;
+}
+
+/* Welcome Card */
+
+.welcome{
+    background:linear-gradient(
+    135deg,
+    #3b82f6,
+    #8b5cf6,
+    #ec4899
+    );
+
+    color:white;
+    padding:30px;
+    border-radius:25px;
+
+    margin-bottom:30px;
+}
+
+.welcome h1{
+    margin-bottom:10px;
+}
+
+/* Statistics */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.stat-card{
+    padding:25px;
+    border-radius:20px;
+    color:white;
+    text-align:center;
+}
+
+.stat-card:nth-child(1){
+    background:linear-gradient(135deg,#06b6d4,#3b82f6);
+}
+
+.stat-card:nth-child(2){
+    background:linear-gradient(135deg,#10b981,#34d399);
+}
+
+.stat-card:nth-child(3){
+    background:linear-gradient(135deg,#f59e0b,#fbbf24);
+}
+
+.stat-card:nth-child(4){
+    background:linear-gradient(135deg,#ef4444,#fb7185);
+}
+
+.stat-card h2{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+/* Action Cards */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.card{
+    text-decoration:none;
+    color:white;
+
+    padding:30px;
+    border-radius:20px;
+
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card .icon{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.apply{
+    background:linear-gradient(135deg,#00c853,#69f0ae);
+}
+
+.show{
+    background:linear-gradient(135deg,#2196f3,#00e5ff);
+}
+
+.search{
+    background:linear-gradient(135deg,#ff9800,#ffd54f);
+}
+
+.modify{
+    background:linear-gradient(135deg,#9c27b0,#e040fb);
+}
+
+.delete{
+    background:linear-gradient(135deg,#f44336,#ff5252);
+}
+
+.logout{
+    background:linear-gradient(135deg,#455a64,#90a4ae);
+}
+
+/* Responsive */
+
+@media(max-width:1000px){
+
+.dashboard{
+    flex-direction:column;
+}
+
+.sidebar{
+    width:100%;
+}
+
+.stats{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.cards{
+    grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:600px){
+
+.stats{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+
+        <div class="logo">
+            <div class="icon">🏖️</div>
+            <h2>Leave Portal</h2>
+        </div>
+
+        <div class="profile">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+            <h3>Employee</h3>
+            <p>Leave Management System</p>
+        </div>
+
+        <div class="menu">
+
+            <a href="{% url 'applyleave' %}">📝 Apply Leave</a>
+
+            <a href="{% url 'showleave' %}">📋 Show Leave</a>
+
+            <a href="{% url 'searchleave' %}">🔍 Search Leave</a>
+
+            <a href="{% url 'modifyleave' %}">✏️ Modify Leave</a>
+
+            <a href="{% url 'deleterecords' %}">🗑️ Delete Leave</a>
+
+            <a href="{% url 'logout' %}">🚪 Logout</a>
+
+        </div>
+
+    </div>
+
+    <div class="content">
+
+        <div class="banner">
+            <h2> Employee Leave Management Portal</h2>
+            <p>Manage leave requests, approvals and employee records efficiently.</p>
+        </div>
+
+        <div class="welcome">
+            <h1>Welcome Back 👋</h1>
+            <p>Track employee leaves, approvals, pending requests and attendance records from one dashboard.</p>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h2>25</h2>
+                <p>Total Leaves</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>18</h2>
+                <p>Approved</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>5</h2>
+                <p>Pending</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>2</h2>
+                <p>Rejected</p>
+            </div>
+
+        </div>
+
+        <div class="cards">
+
+            <a href="{% url 'applyleave' %}" class="card apply">
+                <div class="icon">📝</div>
+                <h3>Apply Leave</h3>
+                <p>Submit new leave requests.</p>
+            </a>
+
+            <a href="{% url 'showleave' %}" class="card show">
+                <div class="icon">📋</div>
+                <h3>Show Leave</h3>
+                <p>View all leave records.</p>
+            </a>
+
+            <a href="{% url 'searchleave' %}" class="card search">
+                <div class="icon">🔍</div>
+                <h3>Search Leave</h3>
+                <p>Find employee leave details.</p>
+            </a>
+
+            <a href="{% url 'modifyleave' %}" class="card modify">
+                <div class="icon">✏️</div>
+                <h3>Modify Leave</h3>
+                <p>Update leave information.</p>
+            </a>
+
+            <a href="{% url 'deleterecords' %}" class="card delete">
+                <div class="icon">🗑️</div>
+                <h3>Delete Leave</h3>
+                <p>Remove leave records.</p>
+            </a>
+
+            <a href="{% url 'logout' %}" class="card logout">
+                <div class="icon">🚪</div>
+                <h3>Logout</h3>
+                <p>Exit from the portal.</p>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
+
+
+    

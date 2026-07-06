@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pending Leave Requests</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    padding:40px;
+
+    background:
+    linear-gradient(rgba(15,23,42,.85),rgba(15,23,42,.85)),
+    url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+.header{
+    text-align:center;
+    color:white;
+    margin-bottom:35px;
+}
+
+.header h1{
+    font-size:45px;
+    margin-bottom:10px;
+}
+
+.header p{
+    color:#cbd5e1;
+}
+
+.container{
+    max-width:1400px;
+    margin:auto;
+
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    border-radius:25px;
+    padding:25px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:linear-gradient(
+        135deg,
+        #3b82f6,
+        #8b5cf6
+    );
+
+    color:white;
+    padding:18px;
+    text-align:center;
+}
+
+td{
+    padding:16px;
+    text-align:center;
+    color:white;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+tr:hover{
+    background:rgba(255,255,255,.05);
+}
+
+/* Status */
+
+.badge{
+    padding:8px 15px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:600;
+    color:white;
+}
+
+.pending{
+    background:#f59e0b;
+}
+
+.approved{
+    background:#10b981;
+}
+
+.rejected{
+    background:#ef4444;
+}
+
+/* Buttons */
+
+.btn{
+    text-decoration:none;
+    padding:10px 15px;
+    border-radius:10px;
+    color:white;
+    font-size:13px;
+    font-weight:600;
+    margin:3px;
+    display:inline-block;
+}
+
+.btn-approve{
+    background:linear-gradient(
+        135deg,
+        #10b981,
+        #34d399
+    );
+}
+
+.btn-reject{
+    background:linear-gradient(
+        135deg,
+        #ef4444,
+        #fb7185
+    );
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.back{
+    text-align:center;
+    margin-top:30px;
+}
+
+.back a{
+    text-decoration:none;
+    color:white;
+    padding:12px 25px;
+    border-radius:12px;
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+}
+
+@media(max-width:900px){
+
+.container{
+    overflow-x:auto;
+}
+
+table{
+    min-width:900px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>⏳ Pending Leave Requests</h1>
+    <p>Review and approve employee leave applications</p>
+</div>
+
+<div class="container">
+
+<table>
+
+<tr>
+    <th>Employee Name</th>
+    <th>Leave Type</th>
+    <th>From Date</th>
+    <th>To Date</th>
+    <th>Status</th>
+    <th>Actions</th>
+</tr>
+
+{% for leave in pending_leaves %}
+
+<tr>
+
+    <td>{{ leave.employee_name }}</td>
+    <td>{{ leave.leave_type }}</td>
+    <td>{{ leave.from_date }}</td>
+    <td>{{ leave.to_date }}</td>
+
+    <td>
+        <span class="badge pending">
+            {{ leave.status }}
+        </span>
+    </td>
+
+    <td>
+        <a href="{% url 'approveleave' leave.id %}" class="btn btn-approve">
+            ✔ Approve
+        </a>
+
+        <a href="{% url 'rejectleave' leave.id %}" class="btn btn-reject">
+            ✖ Reject
+        </a>
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<div class="back">
+    <a href="{% url 'manageradminlogin' %}">← Dashboard</a>
+</div>
+
+</body>
+</html>

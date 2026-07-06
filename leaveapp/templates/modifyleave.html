@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modify Leave</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+    background:
+    linear-gradient(
+    rgba(79,70,229,.75),
+    rgba(236,72,153,.65)
+    ),
+    url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=80');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+.container{
+    width:700px;
+    padding:40px;
+
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+
+    border-radius:30px;
+    box-shadow:0 20px 40px rgba(0,0,0,.3);
+
+    color:white;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.header p{
+    opacity:.9;
+}
+
+/* Form */
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+
+    background:rgba(255,255,255,.95);
+    color:#1e293b;
+
+    font-size:15px;
+}
+
+textarea{
+    resize:none;
+    height:120px;
+}
+
+.date-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+/* Button */
+
+button{
+    width:100%;
+    padding:15px;
+
+    border:none;
+    border-radius:15px;
+
+    color:white;
+    font-size:18px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    background:linear-gradient(
+    135deg,
+    #3b82f6,
+    #8b5cf6,
+    #ec4899
+    );
+
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 20px rgba(0,0,0,.25);
+}
+
+/* Footer */
+
+.back-btn{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+}
+
+.back-btn:hover{
+    text-decoration:underline;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    font-size:14px;
+    opacity:.9;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.container{
+    width:100%;
+}
+
+.date-row{
+    grid-template-columns:1fr;
+}
+
+.header h1{
+    font-size:32px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>✏️ Modify Leave</h1>
+        <p>Update employee leave details and requests</p>
+    </div>
+
+    <form action="{% url 'modifyleaveprocess' %}" method="post">
+
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Employee Name</label>
+            <input type="text"
+                   name="text1"
+                   placeholder="Enter Employee Name">
+        </div>
+
+        <div class="form-group">
+            <label>Employee ID</label>
+            <input type="text"
+                   name="text2"
+                   placeholder="Enter Employee ID">
+        </div>
+
+        <div class="form-group">
+            <label>Leave Type</label>
+            <select name="text3">
+                <option>Casual Leave</option>
+                <option>Sick Leave</option>
+                <option>Emergency Leave</option>
+                <option>Vacation Leave</option>
+            </select>
+        </div>
+
+        <div class="date-row">
+
+            <div class="form-group">
+                <label>From Date</label>
+                <input type="date" name="text4">
+            </div>
+
+            <div class="form-group">
+                <label>To Date</label>
+                <input type="date" name="text5">
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label>Reason</label>
+            <textarea name="text6"
+            placeholder="Enter reason for leave"></textarea>
+        </div>
+
+        <button type="submit">
+            Update Leave Record
+        </button>
+
+    </form>
+
+    <a href="{% url 'dashboard' %}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+    <div class="footer">
+        Employee Leave Application and Approval Portal
+    </div>
+
+</div>
+
+</body>
+</html>
+
+
+

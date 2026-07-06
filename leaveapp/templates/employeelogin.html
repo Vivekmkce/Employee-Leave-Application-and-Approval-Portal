@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+    url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1600&q=80');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    overflow:hidden;
+}
+
+/* Glass Login Card */
+
+.login-container{
+    width:420px;
+    padding:40px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+/* Icon */
+
+.icon{
+    font-size:70px;
+    margin-bottom:10px;
+}
+
+/* Heading */
+
+.login-container h1{
+    color:#fff;
+    margin-bottom:8px;
+    font-size:32px;
+}
+
+.subtitle{
+    color:#eee;
+    margin-bottom:30px;
+    font-size:14px;
+}
+
+/* Inputs */
+
+.input-box{
+    margin-bottom:20px;
+    text-align:left;
+}
+
+.input-box label{
+    color:white;
+    display:block;
+    margin-bottom:8px;
+    font-weight:500;
+}
+
+.input-box input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    outline:none;
+    font-size:15px;
+    background:rgba(255,255,255,0.95);
+}
+
+/* Login Button */
+
+.login-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.login-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.25);
+}
+
+/* Footer */
+
+.footer-text{
+    margin-top:20px;
+    color:white;
+    font-size:13px;
+}
+
+/* Floating Circles */
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.15);
+}
+
+.circle1{
+    width:220px;
+    height:220px;
+    top:-70px;
+    left:-70px;
+}
+
+.circle2{
+    width:180px;
+    height:180px;
+    bottom:-50px;
+    right:-50px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+
+<div class="login-container">
+
+    <div class="icon">👨‍💻</div>
+
+    <h1>Employee Login</h1>
+
+    <div class="subtitle">
+        Employee Leave Application and Approval Portal
+    </div>
+
+    <form action="{% url 'employeeloginprocess' %}" method="post">
+        {% csrf_token %}
+
+        <div class="input-box">
+            <label>Username</label>
+            <input type="text"
+                   name="text1"
+                   placeholder="Enter Username"
+                   required>
+        </div>
+
+        <div class="input-box">
+            <label>Password</label>
+            <input type="password"
+                   name="text2"
+                   placeholder="Enter Password"
+                   required>
+        </div>
+
+        <button type="submit" class="login-btn">
+            Login
+        </button>
+
+    </form>
+
+    <div class="footer-text">
+        © 2026 Employee Leave Management System
+    </div>
+
+</div>
+
+</body>
+</html>

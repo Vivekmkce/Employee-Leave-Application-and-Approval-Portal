@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete Leave Record</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+    background:
+    linear-gradient(
+    rgba(30,41,59,.75),
+    rgba(239,68,68,.55)
+    ),
+    url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=80');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+.container{
+    width:500px;
+    padding:40px;
+
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+
+    border-radius:30px;
+    box-shadow:0 20px 40px rgba(0,0,0,.3);
+
+    color:white;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.header p{
+    opacity:.9;
+}
+
+/* Warning Box */
+
+.warning{
+    background:rgba(255,255,255,.15);
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:25px;
+    text-align:center;
+    font-size:14px;
+}
+
+/* Form */
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+
+    background:rgba(255,255,255,.95);
+    color:#1e293b;
+
+    font-size:15px;
+}
+
+/* Button */
+
+.delete-btn{
+    width:100%;
+    padding:15px;
+
+    border:none;
+    border-radius:15px;
+
+    color:white;
+    font-size:18px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    background:linear-gradient(
+    135deg,
+    #ef4444,
+    #f97316,
+    #fb7185
+    );
+
+    transition:.3s;
+}
+
+.delete-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 20px rgba(0,0,0,.25);
+}
+
+/* Back Button */
+
+.back-btn{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.back-btn:hover{
+    text-decoration:underline;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    opacity:.9;
+    font-size:14px;
+}
+
+/* Responsive */
+
+@media(max-width:600px){
+
+.container{
+    width:100%;
+    padding:25px;
+}
+
+.header h1{
+    font-size:30px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🗑️ Delete Leave Record</h1>
+        <p>Remove employee leave information securely</p>
+    </div>
+
+    <div class="warning">
+        ⚠️ Deleting a leave record is permanent and cannot be undone.
+    </div>
+
+    <form action="{% url 'deleterecordprocess' %}" method="post">
+
+        {% csrf_token %}
+
+        <div class="form-group">
+
+            <label>Employee ID</label>
+
+            <input type="text"
+                   name="text1"
+                   placeholder="Enter Employee ID"
+                   required>
+
+        </div>
+
+        <button type="submit" class="delete-btn">
+            🗑️ Delete Record
+        </button>
+
+    </form>
+
+    <a href="{% url 'dashboard' %}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+    <div class="footer">
+        Employee Leave Application and Approval Portal
+    </div>
+
+</div>
+
+</body>
+</html>
+

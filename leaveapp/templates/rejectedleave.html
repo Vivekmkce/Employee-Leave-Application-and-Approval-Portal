@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rejected Leaves</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#ff416c,#ff4b2b);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.container{
+    width:95%;
+    max-width:1100px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    color:#e53935;
+    margin-bottom:25px;
+    font-size:38px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+thead{
+    background:#e53935;
+    color:white;
+}
+
+th,td{
+    padding:15px;
+    text-align:center;
+}
+
+th{
+    font-size:18px;
+}
+
+tbody tr:nth-child(even){
+    background:#f8f8f8;
+}
+
+tbody tr:hover{
+    background:#ffe5e5;
+    transition:0.3s;
+}
+
+.rejected{
+    color:#e53935;
+    font-weight:bold;
+    font-size:16px;
+}
+
+.no-data{
+    color:red;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.back-btn{
+    display:block;
+    width:260px;
+    margin:25px auto 0;
+    text-align:center;
+    text-decoration:none;
+    background:#e53935;
+    color:white;
+    padding:14px;
+    border-radius:30px;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#c62828;
+    transform:translateY(-3px);
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>❌ Rejected Leaves</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Employee ID</th>
+                <th>Leave Type</th>
+                <th>From Date</th>
+                <th>To Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for leave in leaves %}
+            {% if leave.status == "Rejected" %}
+            <tr>
+                <td>{{ leave.employee_id }}</td>
+                <td>{{ leave.leave_type }}</td>
+                <td>{{ leave.from_date }}</td>
+                <td>{{ leave.to_date }}</td>
+                <td class="rejected">{{ leave.status }}</td>
+            </tr>
+            {% endif %}
+            {% empty %}
+            <tr>
+                <td colspan="5" class="no-data">
+                    No Rejected Leaves Found
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'manager_dashboard' %}" class="back-btn">
+        ← Back to Manager Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
